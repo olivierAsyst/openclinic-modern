@@ -1,0 +1,48 @@
+# Generated .gitignore file for: Java, Spring, IntelliJ, Windows, Maven, PostgreSQL
+# Created with FOSSA's DevOps Tools
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.logs
+.mtj.tmp/
+hs_err_pid*
+**/target/
+**/target/*
+/*/target/
+build/
+
+# Spring
+# Add Spring-specific ignores here
+
+# IntelliJ
+# Add IntelliJ-specific ignores here
+
+# Windows
+# Add Windows-specific ignores here
+
+# Maven
+# Add Maven-specific ignores here
+
+# PostgreSQL
+# Add PostgreSQL-specific ignores here
+
+# Common
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# IDE and editor generated files
+.idea/
+*.sublime-*
+
+# Local environment files
+.env
+.env.local
+.env.*.local

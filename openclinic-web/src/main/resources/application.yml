@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: openclinic-web
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/medical_clinic
+    username: postgres
+    password: Asyst@123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+        # PostgreSQL specific optimizations
+        jdbc.lob.non_contextual_creation: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /docs
+  packages-to-scan: lab.anubis.web
+  path-to-match: /api/**
+
+server:
+  port: 8090
