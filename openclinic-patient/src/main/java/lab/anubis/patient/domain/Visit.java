@@ -1,6 +1,7 @@
 package lab.anubis.patient.domain;
 
 import jakarta.persistence.*;
+import lab.anubis.common.BaseEntity;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -14,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Visit {
+public class Visit extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

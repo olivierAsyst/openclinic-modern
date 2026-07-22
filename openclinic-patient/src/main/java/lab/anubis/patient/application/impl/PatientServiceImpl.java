@@ -1,5 +1,6 @@
 package lab.anubis.patient.application.impl;
 
+import jakarta.persistence.EntityNotFoundException;
 import lab.anubis.common.PageResponse;
 import lab.anubis.patient.application.PatientService;
 import lab.anubis.patient.domain.Patient;
@@ -32,7 +33,7 @@ public class PatientServiceImpl implements PatientService {
     @Override
     public PatientResponse update(String id, PatientRequest request) {
         Patient patient = repository.findById(Long.valueOf(id))
-                .orElseThrow(() -> new RuntimeException("Patient non trouvé avec id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Patient non trouvé avec id: " + id));
 
         mapper.updateEntity(patient, request);
         Patient saved = repository.save(patient);
@@ -49,14 +50,14 @@ public class PatientServiceImpl implements PatientService {
     @Override
     public PatientResponse findById(String id) {
         Patient patient = repository.findById(Long.valueOf(id))
-                .orElseThrow(() -> new RuntimeException("Patient non trouvé avec id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Patient non trouvé avec id: " + id));
         return mapper.toResponse(patient);
     }
 
     @Override
     public void delete(String id) {
         Patient patient = repository.findById(Long.valueOf(id))
-                .orElseThrow(() -> new RuntimeException("Patient non trouvé avec id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Patient non trouvé avec id: " + id));
         patient.setDeleted(true);
         repository.save(patient);
     }

@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lab.anubis.common.BaseEntity;
 import lombok.*;
 
 @Entity
@@ -13,7 +14,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Insurance {
+public class Insurance extends BaseEntity {
     @Id
     @GeneratedValue
     private Long id;
