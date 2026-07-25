@@ -22,48 +22,47 @@ import java.util.Collections;
 @Slf4j
 public class JwtFilter extends OncePerRequestFilter {
 
-    private JwtTokenService jwtTokenService;
+    private final JwtTokenService jwtTokenService;
 
     @Override
-    protected void doFilterInternal(final HttpServletRequest request,
-                                    final HttpServletResponse response,
-                                    final FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
 
-        if (request.getRequestURI().contains("/api/v1/auth/login")) {
+        // Ignorer les routes d'authentification
+        if (request.getRequestURI().contains("/api/v1/auth/")) {
             filterChain.doFilter(request, response);
             return;
         }
 
         try {
-            final String jwt = getJwtFromRequest(request);
-            if (StringUtils.hasText(jwt) && this.jwtTokenService.validateToken(jwt)) {
-                final String userId = this.jwtTokenService.getUserIdFromToken(jwt);
-                final String role = this.jwtTokenService.getRoleFromToken(jwt);
+            String jwt = getJwtFromRequest(request);
 
-                // Create authentication token
-                final SimpleGrantedAuthority authority = new SimpleGrantedAuthority(role);
-                final UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(
-                                userId,
-                                null,
-                                Collections.singletonList(authority)
-                        );
+            if (StringUtils.hasText(jwt) && jwtTokenService.validateToken(jwt)) {
+                String userId = jwtTokenService.getUserIdFromToken(jwt);
+                String role = jwtTokenService.getRoleFromToken(jwt);
+
+                SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(userId, null, Collections.singletonList(authority));
+
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
-                log.debug("User authenticated for user ID:{}, tenant: {}, role: {}", userId, role);
+                log.debug("Utilisateur authentifié - ID: {}, Role: {}", userId, role);
             }
-        } catch (final Exception e) {
-            log.error("Error authenticating user", e);
+        } catch (Exception e) {
+            log.error("Erreur lors de l'authentification JWT", e);
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);
     }
 
-    private String getJwtFromRequest(final HttpServletRequest request) {
-        final String authorizationHeader = request.getHeader("Authorization");
-        if (StringUtils.hasText(authorizationHeader) && authorizationHeader.startsWith("Bearer ")) {
-            return authorizationHeader.substring(7);
+    private String getJwtFromRequest(HttpServletRequest request) {
+        String bearerToken = request.getHeader("Authorization");
+        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
+            return bearerToken.substring(7);
         }
         return null;
     }

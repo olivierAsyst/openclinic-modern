@@ -19,6 +19,7 @@
 <!--        <module>openclinic-infrastructure</module>-->
         <module>openclinic-web</module>
 <!--        <module>openclinic-fhir</module>-->
+        <module>openclinic-visit</module>
         <module>openclinic-patient</module>
         <module>openclinic-common</module>
     </modules>

@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/patients")
+@RequestMapping("/api/v1/patients")
 @RequiredArgsConstructor
 public class PatientController {
 
@@ -33,8 +33,10 @@ public class PatientController {
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<PatientResponse>>> findAll(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        PageResponse<PatientResponse> response = patientService.findAll(page, size);
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String search
+            ) {
+        PageResponse<PatientResponse> response = patientService.findAllV2(page, size, search);
         return ResponseEntity.ok(ApiResponse.<PageResponse<PatientResponse>>builder().data(response).build());
     }
 

@@ -11,6 +11,8 @@ import lab.anubis.patient.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,7 +44,19 @@ public class PatientServiceImpl implements PatientService {
 
     @Override
     public PageResponse<PatientResponse> findAll(int page, int size) {
-        Page<Patient> patientPage = repository.findAll(PageRequest.of(page, size));
+        return null;
+    }
+
+    @Override
+    public PageResponse<PatientResponse> findAllV2(int page, int size, String search) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
+
+        Page<Patient> patientPage;
+        if (search != null && !search.trim().isEmpty()) {
+            patientPage = repository.findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(search, search, pageable);
+        } else {
+            patientPage = repository.findByDeletedFalse(pageable);
+        }
 
         return PageResponse.of(patientPage.map(mapper::toResponse));
     }

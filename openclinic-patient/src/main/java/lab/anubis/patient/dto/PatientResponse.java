@@ -3,6 +3,7 @@ package lab.anubis.patient.dto;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -19,6 +20,8 @@ public class PatientResponse {
     private String telephone;
     private String email;
     private AdresseDto adresse;
-    private String insuranceNom; // Optionnel
+    private String insuranceNom;
     private String numeroAssurance;
+    private LocalDateTime createdAt;
+    private String createdBy;
 }

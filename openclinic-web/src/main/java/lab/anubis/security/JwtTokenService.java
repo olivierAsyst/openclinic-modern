@@ -56,7 +56,7 @@ public class JwtTokenService {
                 .claim("role", role)
                 .issuedAt(now)
                 .expiration(expiration)
-                .issuer("stock-saas-app")
+                .issuer("anubis-medical")
                 .signWith(this.privateKey, Jwts.SIG.RS256)
                 .compact();
 
@@ -79,18 +79,34 @@ public class JwtTokenService {
                     .build()
                     .parseSignedClaims(token);
             return true;
-        } catch (final ExpiredJwtException e) {
-            throw new UnauthorizedException("Votre session a expire");
-        } catch (final UnsupportedOperationException e) {
-            throw new UnauthorizedException("Token is not signed");
-        } catch (final MalformedJwtException e) {
-            throw new UnauthorizedException("Token is malformed");
-        } catch (final SecurityException e) {
-            throw new UnauthorizedException("Invalid JWT Signature");
-        } catch (final IllegalArgumentException e) {
-            throw new UnauthorizedException("JWT claims string is empty");
+        } catch (ExpiredJwtException e) {
+            log.warn("Token expiré");
+            throw new UnauthorizedException("Votre session a expiré");
+        } catch (Exception e) {
+            log.error("Token invalide", e);
+            throw new UnauthorizedException("Token invalide");
         }
     }
+
+//    public boolean validateToken(final String token) {
+//        try {
+//            Jwts.parser()
+//                    .verifyWith(this.publicKey)
+//                    .build()
+//                    .parseSignedClaims(token);
+//            return true;
+//        } catch (final ExpiredJwtException e) {
+//            throw new UnauthorizedException("Votre session a expire");
+//        } catch (final UnsupportedOperationException e) {
+//            throw new UnauthorizedException("Token is not signed");
+//        } catch (final MalformedJwtException e) {
+//            throw new UnauthorizedException("Token is malformed");
+//        } catch (final SecurityException e) {
+//            throw new UnauthorizedException("Invalid JWT Signature");
+//        } catch (final IllegalArgumentException e) {
+//            throw new UnauthorizedException("JWT claims string is empty");
+//        }
+//    }
 
 
     private Claims getClaimsFromToken(final String token) {
