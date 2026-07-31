@@ -42,5 +42,7 @@ springdoc:
   packages-to-scan: lab.anubis.web
   path-to-match: /api/**
 
+file:
+  upload-dir: ./uploads/visits
 server:
   port: 8090

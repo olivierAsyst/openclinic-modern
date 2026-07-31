@@ -21,6 +21,10 @@ public class Patient extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ElementCollection
+    @CollectionTable(name = "visit_documents", joinColumns = @JoinColumn(name = "visit_id"))
+    @Column(name = "document_url")
+    private List<String> documentUrls = new ArrayList<>();
 
     private String fhirId = UUID.randomUUID().toString();; // Identifiant FHIR
 

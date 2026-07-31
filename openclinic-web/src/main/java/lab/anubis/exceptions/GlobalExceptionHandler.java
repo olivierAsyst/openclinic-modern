@@ -105,7 +105,7 @@ public class GlobalExceptionHandler {
             return HttpStatus.CONFLICT;
         } else if (ex instanceof UnauthorizedException) {
             return HttpStatus.UNAUTHORIZED;
-        } else if (ex instanceof NotFoundException) {
+        } else if (ex instanceof ResourceNotFoundException) {
             return HttpStatus.NOT_FOUND;
         } else if (ex instanceof InvalidRequestException) {
             return HttpStatus.BAD_REQUEST;

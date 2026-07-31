@@ -38,6 +38,13 @@ public class Visit extends BaseEntity {
     private String observations;
 
     @ElementCollection
+    @Column(columnDefinition = "TEXT")
+    private String prescription;
+
+    // Documents (scans, photos, etc.)
+    @ElementCollection
+    @CollectionTable(name = "visit_documents", joinColumns = @JoinColumn(name = "visit_id"))
+    @Column(name = "document_url")
     private List<String> documentUrls = new ArrayList<>();
 
     private String praticienId;
