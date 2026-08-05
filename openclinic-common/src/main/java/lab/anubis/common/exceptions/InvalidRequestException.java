@@ -1,4 +1,4 @@
-package lab.anubis.exceptions;
+package lab.anubis.common.exceptions;
 
 public class InvalidRequestException extends BusinessException {
     public InvalidRequestException(final String message) {

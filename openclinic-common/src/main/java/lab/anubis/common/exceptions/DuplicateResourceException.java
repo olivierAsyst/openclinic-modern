@@ -1,4 +1,4 @@
-package lab.anubis.exceptions;
+package lab.anubis.common.exceptions;
 
 public class DuplicateResourceException extends BusinessException {
 

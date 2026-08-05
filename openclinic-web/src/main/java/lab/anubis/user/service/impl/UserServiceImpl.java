@@ -2,7 +2,7 @@ package lab.anubis.user.service.impl;
 
 import jakarta.persistence.EntityNotFoundException;
 import lab.anubis.common.PageResponse;
-import lab.anubis.exceptions.DuplicateResourceException;
+import lab.anubis.common.exceptions.DuplicateResourceException;
 import lab.anubis.user.dto.UserRequest;
 import lab.anubis.user.dto.UserResponse;
 import lab.anubis.user.mapper.UserMapper;

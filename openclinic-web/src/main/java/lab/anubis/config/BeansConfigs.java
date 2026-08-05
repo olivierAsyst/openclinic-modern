@@ -21,13 +21,13 @@ public class BeansConfigs {
         return config.getAuthenticationManager();
     }
 
-    @Bean
-    public WebMvcConfigurer webMvcConfigurer(){
-        return new WebMvcConfigurer(){
-            @Override
-            public void addResourceHandlers(ResourceHandlerRegistry registry){
-                
-            }
-        }
-    }
+//    @Bean
+//    public WebMvcConfigurer webMvcConfigurer(){
+//        return new WebMvcConfigurer(){
+//            @Override
+//            public void addResourceHandlers(ResourceHandlerRegistry registry){
+//
+//            }
+//        }
+//    }
 }

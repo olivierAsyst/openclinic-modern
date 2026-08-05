@@ -2,7 +2,7 @@ package lab.anubis.patient.application.impl;
 
 import jakarta.transaction.Transactional;
 import lab.anubis.common.PageResponse;
-import lab.anubis.exceptions.ResourceNotFoundException;
+import lab.anubis.common.exceptions.ResourceNotFoundException;
 import lab.anubis.patient.application.VisitService;
 import lab.anubis.patient.domain.Patient;
 import lab.anubis.patient.domain.Visit;

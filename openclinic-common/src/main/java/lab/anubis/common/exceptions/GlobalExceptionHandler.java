@@ -1,4 +1,4 @@
-package lab.anubis.exceptions;
+package lab.anubis.common.exceptions;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;

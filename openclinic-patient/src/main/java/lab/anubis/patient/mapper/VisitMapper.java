@@ -14,16 +14,16 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 )
 public interface VisitMapper {
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "patient", ignore = true)
+//    @Mapping(target = "id", ignore = true)
+//    @Mapping(target = "patient", ignore = true)
     Visit toEntity(VisitRequest request);
 
-    @Mapping(source = "patient.id", target = "patientId")
-    @Mapping(source = "patient.nom", target = "patientNom")
-    @Mapping(source = "patient.prenom", target = "patientPrenom")
+//    @Mapping(source = "patient.id", target = "patientId")
+//    @Mapping(source = "patient.nom", target = "patientNom")
+//    @Mapping(source = "patient.prenom", target = "patientPrenom")
     VisitResponse toResponse(Visit visit);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "patient", ignore = true)
+//    @Mapping(target = "id", ignore = true)
+//    @Mapping(target = "patient", ignore = true)
     void updateEntity(@MappingTarget Visit visit, VisitRequest request);
 }
