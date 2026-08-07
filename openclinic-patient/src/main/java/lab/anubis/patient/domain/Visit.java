@@ -37,7 +37,7 @@ public class Visit extends BaseEntity {
     @Column(columnDefinition = "TEXT")
     private String observations;
 
-    @ElementCollection
+//    @ElementCollection
     @Column(columnDefinition = "TEXT")
     private String prescription;
 
